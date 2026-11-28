@@ -14,10 +14,10 @@ export default function LottieLoading() {
         loop
         src={errorLottie}
         style={{ height: '300px', width: '300px' }}
-      >
-
-        <p className='cursor-pointer text-3xl text-yellow-700' onClick={()=>navigate('/')} > What about going to home....</p>
-      </Player>
+      />
+      <p className='cursor-pointer text-3xl text-yellow-700' onClick={() => navigate('/')}>
+        What about going to home....
+      </p>
     </section>
     </>
   )
