@@ -4,6 +4,8 @@ import errorLottie from '../../lottieFiles/Error 404.json'
 import { useNavigate } from 'react-router-dom';
 export default function LottieLoading() {
 
+  
+
   const navigate = useNavigate()
 
   return (
