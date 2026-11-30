@@ -46,14 +46,13 @@ export default function CoursesData() {
     if (cartIdes[pro.id] == 1) {
       setTimeout(() => {
         Swal.fire({
-          title: ` <div className='flex flex-col items-center gap-0.5'>
-                        <span >You Added: </span>
-                        <span >${pro.title}</span>
-                    </div>`,
-          text: "To Your Cart",
+          title: `You Added : ${pro.title}`,
+
+
           icon: "success",
           timer: 1200,
-          showConfirmButton: false
+          showConfirmButton: false,
+          theme: "dark",
         });
 
       }, 800)
@@ -83,14 +82,12 @@ export default function CoursesData() {
 
   return (
     <>
-      <div className={` min-h-[90vh] flex flex-col px-20 py-32 w-full mx-auto transition-colors duration-200 ${
-        dark ? 'bg-gray-900 text-gray-100 header-shop-dark' : 'bg-[#efefefa0] text-gray-800 header-shop'
-      }`}>
+      <div className={` min-h-[90vh] flex flex-col px-20 py-32 w-full mx-auto transition-colors duration-200 ${dark ? 'bg-gray-900 text-gray-100 header-shop-dark' : 'bg-[#efefefa0] text-gray-800 header-shop'
+        }`}>
         <div className=' flex flex-col gap-6'>
           <div className={`flex flex-row gap-1 text-sm items-center ${dark ? 'text-gray-400' : 'text-gray-400'}`}>
-            <Link to={'/'} className={`cursor-pointer hover:text-blue-600 active:text-blue-600 transition-all duration-200 ${
-              dark ? 'text-gray-400' : 'text-gray-500'
-            }`} >
+            <Link to={'/'} className={`cursor-pointer hover:text-blue-600 active:text-blue-600 transition-all duration-200 ${dark ? 'text-gray-400' : 'text-gray-500'
+              }`} >
               Home
             </Link>
             <MdArrowForwardIos className={`size-4 ${dark ? 'text-gray-500' : 'text-gray-300'}`} />
@@ -104,7 +101,7 @@ export default function CoursesData() {
         </div>
 
       </div>
-      <div className={`grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 gap-2 -mt-25 p-4 ${dark? `bg-black `:`bg-white`}`}>
+      <div className={`grid sm:grid-cols-2 grid-cols-1 lg:grid-cols-3 gap-2 -mt-25 p-4 ${dark ? `bg-black ` : `bg-white`}`}>
         {
           booksLoader ?
             <div className=' col-span-full flex justify-center items-center h-[90vh]' >
@@ -124,11 +121,10 @@ export default function CoursesData() {
 
                 <div
                   key={val.id}
-                  className={`rounded-lg p-4 m-3 gap-4 flex flex-col items-center col-span-1 border transition-colors duration-200 ${
-                    dark 
-                    ? 'bg-gray-800 text-gray-100 border-gray-700 shadow-lg' 
+                  className={`rounded-lg p-4 m-3 gap-4 flex flex-col items-center col-span-1 border transition-colors duration-200 ${dark
+                    ? 'bg-gray-800 text-gray-100 border-gray-700 shadow-lg'
                     : 'bg-white text-gray-800 border-gray-100 shadow-lg'
-                  }`}>
+                    }`}>
 
                   <div className='py-2.5 cursor-pointer'
                   >

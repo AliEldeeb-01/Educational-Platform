@@ -3,6 +3,7 @@ import { createContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
 import { supabase } from "../clientSupabase";
+import { theme } from "@material-tailwind/react";
 
 export const CartContext = createContext()
 
@@ -97,7 +98,8 @@ export const CartContextProvider = ({ children }) => {
                 Swal.fire({
                     title: "Deleted!",
                     text: `${pro.title} has been deleted`,
-                    icon: "success"
+                    icon: "success",
+                    theme: 'dark',
                 });
                 // دي ميثود خاصه بالمسح من الاوبجكت
                 delete cartIdes[pro.id]
@@ -121,6 +123,7 @@ export const CartContextProvider = ({ children }) => {
                                 </div>`,
             text: "To Your Cart",
             icon: "success",
+            theme: 'dark',
             timer: 1200,
             showConfirmButton: false
         });
