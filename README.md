@@ -166,13 +166,13 @@ src/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/AliEldeeb-01/HiStudy.git
+git clone https://github.com/AliEldeeb-01/Educational-Platform.git
 ```
 
-2. Navigate to the project directory:
+2. Navigate to the app directory:
 
 ```bash
-cd HiStudy
+cd Educational-Platform/app
 ```
 
 3. Install dependencies:
@@ -191,18 +191,24 @@ npm run dev
 
 The app uses Supabase credentials for authentication and product data access.
 
-Create a local environment file by adding the following values:
+Create a `.env` file inside the `app` directory and add the following values:
 
-```bash
+```env
 VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
+Replace the placeholder values with your actual Supabase project credentials.
+
 Do not commit private credentials or environment variables to source control.
 
-### Supabase keepalive script
+### Supabase Keepalive Script
 
-The root-level `supabase-keepalive.js` script uses the existing Supabase client in `src/clientSupabase.js`. It sends three read-only requests to the `Products` table when it starts, then repeats them every eight hours. No `.env` file or `dotenv` package is needed for this script.
+The `supabase-keepalive.js` script uses the existing Supabase client in `src/clientSupabase.js`.
+
+It sends three read-only requests to the `Products` table when it starts, then repeats them every eight hours.
+
+No `.env` file or `dotenv` package is needed for this script.
 
 Run it with:
 
@@ -210,42 +216,67 @@ Run it with:
 npm run keepalive
 ```
 
-The Node.js process must remain running for the interval to work. A frontend deployment on Vercel does not keep this process alive; use an always-on server or an external scheduler instead. These requests are not guaranteed to prevent Supabase from pausing a Free Plan project due to low activity; Supabase documents upgrading to Pro as the way to guarantee no inactivity pauses.
+The Node.js process must remain running for the interval to work.
+
+A frontend deployment on Vercel does not keep this process alive. Use an always-on server or an external scheduler instead.
+
+These requests are not guaranteed to prevent Supabase from pausing a Free Plan project due to low activity. Supabase documents upgrading to Pro as the way to guarantee no inactivity pauses.
 
 ## Project Scripts
+
+Run these commands from the `app` directory.
+
+**Development server:**
 
 ```bash
 npm run dev
 ```
+
 Starts the Vite development server.
+
+**Production build:**
 
 ```bash
 npm run build
 ```
+
 Builds the production bundle.
+
+**Preview:**
 
 ```bash
 npm run preview
 ```
-Preview the production build locally.
+
+Previews the production build locally.
+
+**Lint:**
 
 ```bash
 npm run lint
 ```
+
 Runs the project lint command using Oxlint.
+
+**Mock REST API:**
 
 ```bash
 npm run start
 ```
+
 Runs the mock REST API server using JSON Server.
 
 ## Quality and Performance
 
-The application uses route-level lazy loading and layout-level component loading to improve page performance and initial rendering efficiency. It also uses localStorage for cart and user session persistence to create a smoother experience.
+The application uses route-level lazy loading and layout-level component loading to improve page performance and initial rendering efficiency.
+
+It also uses Local Storage for cart data and user session persistence to create a smoother experience.
 
 ## Responsive Design
 
-The UI is designed to work across multiple screen sizes, including mobile, tablet, laptop, and desktop displays. Components have been organized to support a dynamic educational marketplace experience on smaller screens.
+The UI is designed to work across multiple screen sizes, including mobile, tablet, laptop, and desktop displays.
+
+Components have been organized to support a dynamic educational marketplace experience on smaller screens.
 
 ## Current Project Strengths
 
@@ -253,9 +284,9 @@ The UI is designed to work across multiple screen sizes, including mobile, table
 - Product and book browsing experience
 - Supabase-powered authentication
 - Protected route flow
-- Cart management using context state
-- Strong reuse of UI components
-- Responsive design and animation support
+- Cart management using Context API
+- Reusable UI components
+- Responsive design and animations
 
 ## Future Improvements
 
@@ -266,15 +297,14 @@ The project can be extended with:
 - Admin dashboard for product and student management
 - Student dashboard and course reports
 - Reviews and ratings
-- Search and filtering
+- Improved search and filtering
 - Wishlist management
 - Order history and dashboard analytics
 - Better accessibility and performance improvements
 
 ## Author
 
-Ali Eldeeb
+**Ali Eldeeb**
 
 Frontend Developer focused on building modern, responsive, and user-friendly web applications.
-
 
