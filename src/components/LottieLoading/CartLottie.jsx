@@ -14,7 +14,7 @@ export default function CartLottie() {
             >
 
             </Player>
-            <p className=' scale-105 text-blue-600 text-2xl'>Loading...</p>
+            {/* <p className=' scale-105 text-blue-600 text-2xl'>Loading...</p> */}
         </section>
     )
 }
